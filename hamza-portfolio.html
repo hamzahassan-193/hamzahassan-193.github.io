@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamza Hassan — AI Automation Consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fg:          #0a1a0d;
+    --fg2:         #1c3322;
+    --fg3:         #2d4d38;
+    --accent:      #1a7a3c;
+    --accent-bright: #22a050;
+    --accent-pale: #d4edda;
+    --accent-mid:  #4caf70;
+    --bg:          #f5f0e8;
+    --bg2:         #ede8dc;
+    --bg3:         #e3ddd0;
+    --ink:         #0a1a0d;
+    --rule:        #b8c9bc;
+    --gold:        #c8a84b;
+    --gold-light:  #e8d49a;
+    --serif:       'Playfair Display', Georgia, serif;
+    --mono:        'DM Mono', monospace;
+    --instrument:  'Instrument Serif', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    cursor: default;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--fg);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent-bright); }
+
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--fg);
+    border: none;
+    padding: 10px 22px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 80px 48px 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--fg);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--instrument);
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-style: italic;
+    color: var(--fg3);
+    margin-bottom: 36px;
+    line-height: 1.4;
+  }
+
+  .hero-desc {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg3);
+    line-height: 1.8;
+    max-width: 440px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 14px 32px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--fg);
+    border-color: var(--fg);
+  }
+
+  .btn-ghost {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg);
+    background: transparent;
+    border: 1px solid var(--rule);
+    padding: 14px 32px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Large decorative background text */
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: 260px;
+    font-weight: 900;
+    color: var(--bg2);
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.05em;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-cell {
+    background: var(--bg);
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+
+  .stat-cell:hover { background: var(--bg2); }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--fg);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-num span { color: var(--accent); }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    font-weight: 300;
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 40px;
+    right: 48px;
+    border: 1px solid var(--gold);
+    padding: 10px 16px;
+    background: transparent;
+    z-index: 2;
+  }
+
+  .hero-badge-text {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+    background: var(--fg);
+    padding: 14px 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 28s linear infinite;
+  }
+
+  .marquee-item {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    padding: 0 40px;
+    flex-shrink: 0;
+  }
+
+  .marquee-dot {
+    color: var(--gold);
+    margin: 0 8px;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    padding: 24px 32px;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    color: var(--fg);
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* ── SERVICES / WHAT I BUILD ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .service-card {
+    padding: 48px 40px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card:nth-child(3n) { border-right: none; }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.35s ease;
+  }
+
+  .service-card:hover::before { width: 100%; }
+  .service-card:hover { background: var(--bg2); }
+
+  .service-icon {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+
+  .service-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fg3);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-pale);
+    padding: 3px 10px;
+    background: var(--accent-pale);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-list { }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
+    border-bottom: 1px solid var(--rule);
+    align-items: stretch;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+
+  .project-row:hover { background: var(--bg2); }
+  .project-row:last-child { border-bottom: none; }
+
+  .project-num-col {
+    padding: 36px 32px;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .project-index {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--rule);
+    letter-spacing: 0.1em;
+    font-weight: 300;
+    padding-top: 3px;
+  }
+
+  .project-cat {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .project-main {
+    padding: 36px 48px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .project-name {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fg3);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 560px;
+  }
+
+  .project-meta {
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+  }
+
+  .stack-item {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    font-weight: 300;
+  }
+
+  .project-arrow {
+    font-size: 20px;
+    color: var(--rule);
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .project-row:hover .project-arrow {
+    color: var(--accent);
+    transform: translate(4px, -4px);
+  }
+
+  /* ── SKILLS ── */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skills-col {
+    padding: 56px 48px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .skills-col:last-child { border-right: none; }
+
+  .skills-col-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+
+  .skill-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--bg3);
+    gap: 16px;
+  }
+
+  .skill-name {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg);
+    font-weight: 400;
+  }
+
+  .skill-bar-wrap {
+    flex: 1;
+    height: 2px;
+    background: var(--bg3);
+    max-width: 160px;
+  }
+
+  .skill-bar {
+    height: 100%;
+    background: var(--accent);
+    transition: width 1.2s ease;
+  }
+
+  .skill-level {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--fg3);
+    font-weight: 300;
+    min-width: 32px;
+    text-align: right;
+  }
+
+  /* ── ABOUT / EDITORIAL ── */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+  }
+
+  .about-sidebar {
+    border-right: 1px solid var(--rule);
+    padding: 56px 32px;
+  }
+
+  .about-sidebar-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .about-fact {
+    margin-bottom: 28px;
+  }
+
+  .about-fact-key {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .about-fact-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fg);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .about-main {
+    padding: 56px 48px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .about-pull {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.8vw, 34px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--fg);
+    line-height: 1.4;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .about-pull em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .about-body {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg3);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  .about-body p + p { margin-top: 16px; }
+
+  .about-right {
+    padding: 56px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .about-stack-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 36px;
+  }
+
+  .stack-cell {
+    background: var(--bg);
+    padding: 18px 20px;
+    transition: background 0.2s;
+  }
+
+  .stack-cell:hover { background: var(--accent-pale); }
+
+  .stack-cell-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fg);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .stack-cell-role {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--fg3);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+  }
+
+  .upwork-badge {
+    border: 1px solid var(--gold);
+    padding: 24px;
+    background: transparent;
+  }
+
+  .upwork-badge-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .upwork-badge-val {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  /* ── CONTACT ── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-left {
+    padding: 72px 48px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .contact-headline {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 900;
+    color: var(--fg);
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .contact-headline em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .contact-sub {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg3);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 400px;
+    margin-bottom: 40px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--rule);
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .contact-link:last-child { border-bottom: none; }
+  .contact-link:hover { background: var(--bg2); }
+
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    font-weight: 300;
+    min-width: 80px;
+  }
+
+  .contact-link-val {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg);
+    font-weight: 400;
+    flex: 1;
+    padding: 0 16px;
+  }
+
+  .contact-link-arrow {
+    font-size: 16px;
+    color: var(--rule);
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .contact-link:hover .contact-link-arrow {
+    color: var(--accent);
+    transform: translate(3px, -3px);
+  }
+
+  .contact-right {
+    padding: 72px 48px;
+    background: var(--fg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-right::before {
+    content: '"';
+    font-family: var(--serif);
+    font-size: 320px;
+    font-weight: 900;
+    color: var(--fg2);
+    position: absolute;
+    top: -40px;
+    right: -20px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .contact-quote {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2vw, 24px);
+    font-style: italic;
+    color: var(--accent-mid);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-quote-attr {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .availability {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .avail-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .avail-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    font-weight: 400;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    background: var(--fg);
+  }
+
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-mid);
+    letter-spacing: 0.02em;
+  }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    font-weight: 300;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+  }
+
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent-mid); }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+  .stagger-4 { transition-delay: 0.4s; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">H<span>.</span>Hassan</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow fade-in">AI Automation Consultant</div>
+    <h1 class="hero-name fade-in stagger-1">
+      Hamza<br><em>Hassan</em>
+    </h1>
+    <p class="hero-title fade-in stagger-2">Building systems that make the boring work disappear.</p>
+    <p class="hero-desc fade-in stagger-3">
+      I build agentic operations systems — autonomous AI workflows that handle the
+      repetitive 60–80% of your business so your team can focus on the 20%
+      that actually moves revenue.
+    </p>
+    <div class="hero-actions fade-in stagger-4">
+      <a href="#projects" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-ghost">Let's Talk</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-text" aria-hidden="true">AI</div>
+    <div class="hero-badge">
+      <div class="hero-badge-text">⭐ Upwork Top Rated</div>
+    </div>
+    <div class="hero-stats fade-in stagger-2">
+      <div class="stat-cell">
+        <div class="stat-num">30<span>+</span></div>
+        <div class="stat-label">Jobs Completed</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Agent Frameworks</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">720</div>
+        <div class="stat-label">Videos Automated</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">47<span>pt</span></div>
+        <div class="stat-label">QA — NEXUS App</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">OpenClaw<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Multi-Agent Orchestration<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Hermes / Nous Research<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Claude API<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Node.js<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">TypeScript<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Content Pipelines<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">CRM Systems<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Top Rated on Upwork<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">OpenClaw<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Multi-Agent Orchestration<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Hermes / Nous Research<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Claude API<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Node.js<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">TypeScript<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Content Pipelines<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">CRM Systems<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Top Rated on Upwork<span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-num">01 / Services</div>
+    <h2 class="section-title">What I Build</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">∞</div>
+      <div class="service-name">Multi-Agent CRM Systems</div>
+      <p class="service-desc">Coordinator + worker agent architecture. Leads get qualified, enriched, followed up, and reported on — automatically. Built on OpenClaw with the BABAR orchestration pattern.</p>
+      <div class="service-tags">
+        <span class="tag">OpenClaw</span>
+        <span class="tag">BABAR Pattern</span>
+        <span class="tag">Node.js</span>
+      </div>
+    </div>
+    <div class="service-card fade-in stagger-1">
+      <div class="service-icon">⟳</div>
+      <div class="service-name">Content Production Pipelines</div>
+      <p class="service-desc">From idea to publish-ready asset across YouTube, TikTok, and Meta — without a content team. Research, scripting, and asset generation largely automated. 720-video schedules delivered.</p>
+      <div class="service-tags">
+        <span class="tag">YouTube</span>
+        <span class="tag">TikTok</span>
+        <span class="tag">Meta</span>
+      </div>
+    </div>
+    <div class="service-card fade-in stagger-2">
+      <div class="service-icon">◈</div>
+      <div class="service-name">Agentic Workflow Automation</div>
+      <p class="service-desc">The kind of systems agencies charge $30k for, built lean and shipped in days. Operations, reporting, scheduling, and internal comms — all running autonomously.</p>
+      <div class="service-tags">
+        <span class="tag">Hermes</span>
+        <span class="tag">OpenRouter</span>
+        <span class="tag">Claude</span>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">⬡</div>
+      <div class="service-name">Internal Ops Tools</div>
+      <p class="service-desc">Custom web apps for inventory, reporting, and asset management. Built for non-technical staff — no training overhead, no IT dependency. NEXUS Asset Command: 47-point QA pass.</p>
+      <div class="service-tags">
+        <span class="tag">Web App</span>
+        <span class="tag">Dashboard UI</span>
+        <span class="tag">TypeScript</span>
+      </div>
+    </div>
+    <div class="service-card fade-in stagger-1">
+      <div class="service-icon">▷</div>
+      <div class="service-name">AI Integration & API Wiring</div>
+      <p class="service-desc">Claude, GPT-4, DeepSeek — routed intelligently via OpenRouter. Model selection based on task complexity and cost. Local-first where it matters, cloud where it scales.</p>
+      <div class="service-tags">
+        <span class="tag">Claude API</span>
+        <span class="tag">GPT-4</span>
+        <span class="tag">DeepSeek</span>
+      </div>
+    </div>
+    <div class="service-card fade-in stagger-2">
+      <div class="service-icon">≋</div>
+      <div class="service-name">Social Media Automation</div>
+      <p class="service-desc">Full Node.js/TypeScript social automation with Redis/BullMQ queuing, OpenAI content generation, and Meta + TikTok API publishing. Hands-off posting at scale.</p>
+      <div class="service-tags">
+        <span class="tag">BullMQ</span>
+        <span class="tag">Redis</span>
+        <span class="tag">Meta API</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-num">02 / Projects</div>
+    <h2 class="section-title">Selected Work</h2>
+  </div>
+  <div class="projects-list">
+    <div class="project-row fade-in">
+      <div class="project-num-col">
+        <span class="project-index">001</span>
+        <span class="project-cat">Web App</span>
+      </div>
+      <div class="project-main">
+        <div class="project-name">NEXUS Asset Command</div>
+        <p class="project-desc">Full web-based inventory &amp; asset management system built for a government directorate. Multi-theme UI (light, dark, high-contrast), role-based access control, audit logging, and chain-of-custody tracking. Delivered as a single deployable file with zero backend dependency. 47-point QA pass before handoff.</p>
+      </div>
+      <div class="project-meta">
+        <div class="project-stack">
+          <span class="stack-item">HTML / CSS / JS</span>
+          <span class="stack-item">Role-Based Auth</span>
+          <span class="stack-item">Multi-Theme UI</span>
+        </div>
+        <span class="project-arrow">↗</span>
+      </div>
+    </div>
+
+    <div class="project-row fade-in stagger-1">
+      <div class="project-num-col">
+        <span class="project-index">002</span>
+        <span class="project-cat">AI System</span>
+      </div>
+      <div class="project-main">
+        <div class="project-name">Multi-Agent CRM Pipeline</div>
+        <p class="project-desc">OpenClaw-based orchestration system using the BABAR coordinator pattern. A single routing agent dispatches leads to VANGUARD (proposals), SCOUT (research), EXECUTOR (follow-up), ANALYST (reporting), and MENTOR (onboarding). Full pipeline from lead intake to close — autonomous.</p>
+      </div>
+      <div class="project-meta">
+        <div class="project-stack">
+          <span class="stack-item">OpenClaw</span>
+          <span class="stack-item">Node.js</span>
+          <span class="stack-item">OpenRouter</span>
+        </div>
+        <span class="project-arrow">↗</span>
+      </div>
+    </div>
+
+    <div class="project-row fade-in stagger-2">
+      <div class="project-num-col">
+        <span class="project-index">003</span>
+        <span class="project-cat">Automation</span>
+      </div>
+      <div class="project-main">
+        <div class="project-name">720-Video Content Pipeline</div>
+        <p class="project-desc">End-to-end automated content production spanning YouTube, TikTok, and Meta. Research, scripting, asset generation, and scheduling — handled by a pipeline of specialized agents. 720-video schedule delivered without a content team. GeoLayer 3 faceless brand built on this infrastructure.</p>
+      </div>
+      <div class="project-meta">
+        <div class="project-stack">
+          <span class="stack-item">Hermes</span>
+          <span class="stack-item">Claude API</span>
+          <span class="stack-item">Meta API</span>
+        </div>
+        <span class="project-arrow">↗</span>
+      </div>
+    </div>
+
+    <div class="project-row fade-in stagger-3">
+      <div class="project-num-col">
+        <span class="project-index">004</span>
+        <span class="project-cat">Social Automation</span>
+      </div>
+      <div class="project-main">
+        <div class="project-name">Node.js Social Automation System</div>
+        <p class="project-desc">Full-stack social media automation in TypeScript. Redis/BullMQ for job queuing, OpenAI for content generation, Meta and TikTok APIs for publishing. Designed for hands-off operation at scale — content queued, generated, and posted without manual intervention.</p>
+      </div>
+      <div class="project-meta">
+        <div class="project-stack">
+          <span class="stack-item">TypeScript</span>
+          <span class="stack-item">BullMQ / Redis</span>
+          <span class="stack-item">TikTok API</span>
+        </div>
+        <span class="project-arrow">↗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <div class="section-num">03 / Skills</div>
+    <h2 class="section-title">Technical Stack</h2>
+  </div>
+  <div class="skills-layout">
+    <div class="skills-col">
+      <div class="skills-col-title">AI &amp; Automation</div>
+      <div class="skill-line"><span class="skill-name">OpenClaw / Hermes</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:96%"></div></div><span class="skill-level">96%</span></div>
+      <div class="skill-line"><span class="skill-name">Claude API</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div><span class="skill-level">95%</span></div>
+      <div class="skill-line"><span class="skill-name">Multi-Agent Orchestration</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div><span class="skill-level">92%</span></div>
+      <div class="skill-line"><span class="skill-name">OpenRouter / GPT / DeepSeek</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div><span class="skill-level">90%</span></div>
+      <div class="skill-line"><span class="skill-name">Prompt Engineering</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:94%"></div></div><span class="skill-level">94%</span></div>
+      <div class="skill-line"><span class="skill-name">Workflow Automation</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:93%"></div></div><span class="skill-level">93%</span></div>
+      <br>
+      <div class="skills-col-title">Languages &amp; Runtimes</div>
+      <div class="skill-line"><span class="skill-name">TypeScript</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div><span class="skill-level">88%</span></div>
+      <div class="skill-line"><span class="skill-name">JavaScript</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div><span class="skill-level">90%</span></div>
+      <div class="skill-line"><span class="skill-name">Node.js</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:89%"></div></div><span class="skill-level">89%</span></div>
+      <div class="skill-line"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div><span class="skill-level">75%</span></div>
+      <div class="skill-line"><span class="skill-name">HTML / CSS</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:91%"></div></div><span class="skill-level">91%</span></div>
+    </div>
+    <div class="skills-col">
+      <div class="skills-col-title">Infrastructure &amp; Tools</div>
+      <div class="skill-line"><span class="skill-name">Redis / BullMQ</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div><span class="skill-level">85%</span></div>
+      <div class="skill-line"><span class="skill-name">REST API Integration</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div><span class="skill-level">92%</span></div>
+      <div class="skill-line"><span class="skill-name">Meta / TikTok APIs</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:84%"></div></div><span class="skill-level">84%</span></div>
+      <div class="skill-line"><span class="skill-name">WSL2 / Ubuntu</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div><span class="skill-level">80%</span></div>
+      <div class="skill-line"><span class="skill-name">Dashboard UI Design</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:87%"></div></div><span class="skill-level">87%</span></div>
+      <br>
+      <div class="skills-col-title">Creative &amp; Production</div>
+      <div class="skill-line"><span class="skill-name">Adobe Premiere Pro</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div><span class="skill-level">88%</span></div>
+      <div class="skill-line"><span class="skill-name">After Effects</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div><span class="skill-level">82%</span></div>
+      <div class="skill-line"><span class="skill-name">Video Editing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div><span class="skill-level">90%</span></div>
+      <div class="skill-line"><span class="skill-name">Technical Writing / SOPs</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:91%"></div></div><span class="skill-level">91%</span></div>
+      <div class="skill-line"><span class="skill-name">Presentation Design</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:89%"></div></div><span class="skill-level">89%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-num">04 / About</div>
+    <h2 class="section-title">The Operator</h2>
+  </div>
+  <div class="about-layout">
+    <div class="about-sidebar">
+      <div class="about-sidebar-label">Quick Facts</div>
+      <div class="about-fact">
+        <div class="about-fact-key">Location</div>
+        <div class="about-fact-val">Lahore, Pakistan<br>Working Globally</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-key">Platform</div>
+        <div class="about-fact-val">Upwork Top Rated<br>30+ Jobs</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-key">Operation</div>
+        <div class="about-fact-val">2nd Innings HQ<br>OpenClaw Framework</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-key">Education</div>
+        <div class="about-fact-val">BSc Civil Engineering<br>NUST, 2023</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-key">Email</div>
+        <div class="about-fact-val">hamza.2nd.innings<br>@gmail.com</div>
+      </div>
+    </div>
+
+    <div class="about-main">
+      <p class="about-pull fade-in">
+        "Most businesses don't need another SaaS subscription.<br>
+        They need the <em>boring work to disappear.</em>"
+      </p>
+      <div class="about-body fade-in stagger-1">
+        <p>I'm Hamza Hassan — a Civil Engineering graduate from NUST who pivoted hard into AI automation and never looked back. I run 2nd Innings HQ, an autonomous multi-agent AI operation built on the OpenClaw framework.</p>
+        <p>My background is engineering — systems thinking, constraint-first design, and building things that don't break under pressure. That lens shapes everything I build: agent systems that are testable, pipelines that are auditable, tools that non-technical staff can actually use.</p>
+        <p>The work spans multi-agent CRM systems, content production pipelines, internal ops tools, and social media automation. I've delivered for government directorates, agencies, and lean freelance teams globally — on Upwork as a Top Rated freelancer, and through direct engagements.</p>
+        <p>If you need a system shipped — not a strategy deck, not a one-off ChatGPT prompt, not a chatbot bolted onto your homepage — let's talk.</p>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <div>
+        <div class="about-stack-title">Core Stack</div>
+        <div class="stack-grid">
+          <div class="stack-cell"><div class="stack-cell-name">OpenClaw</div><div class="stack-cell-role">Orchestration</div></div>
+          <div class="stack-cell"><div class="stack-cell-name">Hermes</div><div class="stack-cell-role">LLM / Nous Research</div></div>
+          <div class="stack-cell"><div class="stack-cell-name">Claude API</div><div class="stack-cell-role">Intelligence Layer</div></div>
+          <div class="stack-cell"><div class="stack-cell-name">Node.js</div><div class="stack-cell-role">Runtime</div></div>
+          <div class="stack-cell"><div class="stack-cell-name">TypeScript</div><div class="stack-cell-role">Language</div></div>
+          <div class="stack-cell"><div class="stack-cell-name">BullMQ</div><div class="stack-cell-role">Job Queuing</div></div>
+        </div>
+      </div>
+      <div class="upwork-badge fade-in">
+        <div class="upwork-badge-label">Upwork Status</div>
+        <div class="upwork-badge-val">Top Rated ★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-num">05 / Contact</div>
+    <h2 class="section-title">Start a Project</h2>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-left">
+      <h3 class="contact-headline">Let's build<br>something <em>real.</em></h3>
+      <p class="contact-sub">Taking on selective client work via Upwork and direct engagements. If you need a system shipped — not a strategy presented — reach out.</p>
+      <div class="contact-links">
+        <a href="mailto:hamza.2nd.innings@gmail.com" class="contact-link">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-val">hamza.2nd.innings@gmail.com</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/hamzahassan-3a1b2a336" class="contact-link" target="_blank">
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-val">linkedin.com/in/hamzahassan-3a1b2a336</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a href="https://www.upwork.com" class="contact-link" target="_blank">
+          <span class="contact-link-label">Upwork</span>
+          <span class="contact-link-val">Top Rated · 30+ Jobs Completed</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a href="tel:+923085026543" class="contact-link">
+          <span class="contact-link-label">Phone</span>
+          <span class="contact-link-val">+92 308 502 6543</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <p class="contact-quote">
+        "The stack: OpenClaw, Hermes, Claude / GPT / DeepSeek via OpenRouter, Node.js, custom orchestration patterns. Local-first where it matters, cloud where it scales."
+      </p>
+      <p class="contact-quote-attr">— Hamza Hassan, 2nd Innings HQ</p>
+      <div class="availability">
+        <div class="avail-dot"></div>
+        <span class="avail-text">Available for new projects</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Hamza Hassan</span>
+  <span class="footer-copy">© 2026 · 2nd Innings HQ · Lahore, Pakistan</span>
+  <div class="footer-links">
+    <a href="#home">Top</a>
+    <a href="mailto:hamza.2nd.innings@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/hamzahassan-3a1b2a336" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
